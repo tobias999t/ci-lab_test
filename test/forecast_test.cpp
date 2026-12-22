@@ -34,7 +34,7 @@ TEST_CASE("Lowest temperature -4.5 degrees: Ice") {
 
 // As-is tests: record today's behavior, including where it deviates from
 // the requirements
-
+/*
 TEST_CASE("As-is: hour without a value leads to Ice", "[as-is]") {
     std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
     CHECK(forecastFor(hourly) == IceForecast::Ice);
@@ -49,6 +49,23 @@ TEST_CASE("As-is: list is sorted after the call", "[as-is]") {
     std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
     forecastFor(hourly);
     CHECK(hourly == std::vector<double>{NO_VALUE, 5.0, 6.5, 7.0});
+}*/
+
+// to-be
+TEST_CASE("To-Be: hour without a value leads to Clear", "[to-be]") {
+    std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
+    CHECK(forecastFor(hourly) == IceForecast::Clear);
+}
+
+TEST_CASE("To-Be: without any values the level is NoData", "[to-be]") {
+    std::vector<double> hourly{NO_VALUE, NO_VALUE, NO_VALUE, NO_VALUE};
+    CHECK(forecastFor(hourly) == IceForecast::NoData);
+}
+
+TEST_CASE("To-Be: list is not sorted after the call", "[to-be]") {
+    std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
+    forecastFor(hourly);
+    CHECK(hourly == std::vector<double>{6.5, NO_VALUE, 5.0, 7.0});
 }
 
 // Tests for the helper function coldestValue()
