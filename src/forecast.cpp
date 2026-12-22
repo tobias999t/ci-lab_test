@@ -1,23 +1,24 @@
 #include "forecast.hpp"
 #include <algorithm>
 
-const double 	ICE_LIMIT_CELSIUS = 0.0;
-const double 	RISK_LIMIT_CELSIUS = 3.0;
-
+const double ICE_LIMIT_CELSIUS = 0.0;
+const double RISK_LIMIT_CELSIUS = 3.0;
 
 IceForecast forecastFor(std::vector<double>& hourlyCelsius) {
     std::sort(hourlyCelsius.begin(), hourlyCelsius.end());
     double coldestCelsius = hourlyCelsius[0];
-    if (coldestCelsius <= RISK_LIMIT_CELSIUS) {
-        if (coldestCelsius <= ICE_LIMIT_CELSIUS) {
-            return IceForecast::Ice;
-        } else {
-            return IceForecast::Risk;
-        }
-    } else {
-        return IceForecast::Clear;
+
+    if (coldestCelsius <= ICE_LIMIT_CELSIUS) {
+        return IceForecast::Ice;
     }
-    return IceForecast::NoData;
+    if (coldestCelsius <= RISK_LIMIT_CELSIUS) {
+        return IceForecast::Risk;
+    }
+}
+
+if (coldestCelsius > RISK_LIMIT_CELSIUS) {
+    return IceForecast::Clear;
+}
 }
 
 std::optional<double> coldestValue(const std::vector<double>& hourlyCelsius) {
