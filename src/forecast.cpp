@@ -14,11 +14,9 @@ IceForecast forecastFor(std::vector<double>& hourlyCelsius) {
     if (coldestCelsius <= RISK_LIMIT_CELSIUS) {
         return IceForecast::Risk;
     }
-}
-
-if (coldestCelsius > RISK_LIMIT_CELSIUS) {
-    return IceForecast::Clear;
-}
+    if (coldestCelsius > RISK_LIMIT_CELSIUS) {
+        return IceForecast::Clear;
+    }
 }
 
 std::optional<double> coldestValue(const std::vector<double>& hourlyCelsius) {
